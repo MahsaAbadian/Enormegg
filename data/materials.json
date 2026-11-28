@@ -1,0 +1,23 @@
+{
+  "_help": "count = how many start in the tray. slots = which kinds of slot it fits (roof, wall, bedding, anchor, tie, wedge, lantern). stands_alone = it doesn't need the slots listed in the slot's rests_on (the umbrella has its own pole). warmth, waterproof, wind_block are 0-3. gives_heat is warmth added even when wet. sun_heat = as a roof, warmth per sun point (weather.json): below 0 gives shade (umbrella), above 0 traps the heat (tarp); no roof = open_sun_heat_per_point. needs_anchor = true/false, or a list of slot kinds where it needs holding down (straw: only as a roof). Art: art/<set>/<id>.png, plus an optional <id>_<slot kind>.png used when it sits in that kind of slot.",
+  "materials": {
+    "tarp":     { "count": 1, "slots": ["roof", "wall"],            "warmth": 0, "waterproof": 3, "wind_block": 2, "heavy": false, "needs_anchor": true,  "soaks": false, "gives_heat": 0, "sun_heat": 8 },
+    "umbrella": { "count": 1, "slots": ["roof"],                    "warmth": 0, "waterproof": 2, "wind_block": 0, "heavy": false, "needs_anchor": true,  "soaks": false, "gives_heat": 0, "sun_heat": -3, "stands_alone": true },
+    "blanket":  { "count": 2, "slots": ["bedding", "wall", "roof"], "warmth": 2, "waterproof": 0, "wind_block": 1, "heavy": false, "needs_anchor": true,  "soaks": true,  "gives_heat": 0, "sun_heat": 4 },
+    "cushion":  { "count": 3, "slots": ["bedding"],                 "warmth": 1, "waterproof": 0, "wind_block": 0, "heavy": false, "needs_anchor": false, "soaks": true,  "gives_heat": 0 },
+    "straw":    { "count": 1, "slots": ["bedding", "wall", "roof"], "warmth": 2, "waterproof": 1, "wind_block": 2, "heavy": false, "needs_anchor": ["roof"],  "soaks": true,  "gives_heat": 0, "sun_heat": -1 },
+    "crate":    { "count": 2, "slots": ["wall"],                    "warmth": 0, "waterproof": 1, "wind_block": 3, "heavy": true,  "needs_anchor": false, "soaks": false, "gives_heat": 0 },
+    "rope":     { "count": 1, "slots": ["tie"],                     "warmth": 0, "waterproof": 0, "wind_block": 0, "heavy": false, "needs_anchor": false, "soaks": false, "gives_heat": 0 },
+    "stone":    { "count": 4, "slots": ["anchor", "wedge"],                  "warmth": 0, "waterproof": 0, "wind_block": 0, "heavy": true,  "needs_anchor": false, "soaks": false, "gives_heat": 0 },
+    "lantern":  { "count": 1, "slots": ["lantern"],                 "warmth": 0, "waterproof": 0, "wind_block": 0, "heavy": false, "needs_anchor": false, "soaks": false, "gives_heat": 2 }
+  },
+  "staged": {
+    "_help": "Used when tray_mode is \"staged\" in settings.json. Each group appears in the tray when its phase starts (\"start\" = from the beginning) and stays.",
+    "groups": [
+      { "phase": "start",       "items": ["blanket", "cushion", "straw"] },
+      { "phase": "breeze",      "items": ["rope", "stone", "crate"] },
+      { "phase": "cold_snap",   "items": ["lantern"] },
+      { "phase": "drizzle",     "items": ["tarp", "umbrella"] }
+    ]
+  }
+}

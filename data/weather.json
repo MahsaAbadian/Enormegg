@@ -1,0 +1,103 @@
+{
+  "_help": "The weather. It starts with the phase named first, then a random phase from the list every seconds_min-seconds_max seconds (weight = how likely, never the same twice in a row), or the list in order when order is \"list\". air_* = where the egg's values drift with no shelter at all. wind and gust strength use the same 0-3 scale as wind_block; rain uses the same 0-3 scale as waterproof (the roof leaks when its waterproof is below rain). sky = the weather's tint; the time of day tints it too (clock). sun (0-3) = how hard the sun beats down: with no roof it adds open_sun_heat_per_point warmth per point, under a roof that roof's sun_heat (materials.json: the umbrella gives shade, the tarp traps heat). needs_a_change = only pick a next phase that the shelter as it is can't handle (so every change of weather asks for a change in the shelter); if none, any.",
+  "order": "random",
+  "first": "chilly",
+  "needs_a_change": true,
+  "seconds_min": 20,
+  "seconds_max": 32,
+  "transition_seconds": 3,
+  "phases": [
+    { "id": "chilly", "seconds": 20, "weight": 1, "air_warmth": 46, "air_dryness": 74, "air_steadiness": 70,
+      "wind": 0, "rain": 0, "sun": 0.5, "sky": "#F4F7FF" },
+    { "id": "hot_sun", "weight": 2, "air_warmth": 74, "air_dryness": 80, "air_steadiness": 70,
+      "wind": 0, "rain": 0, "sun": 2, "sky": "#FFF1CF" },
+    { "id": "breeze", "weight": 1, "air_warmth": 54, "air_dryness": 70, "air_steadiness": 64,
+      "wind": 1, "rain": 0, "sun": 1, "sky": "#F1F5FF" },
+    { "id": "gusts", "weight": 2, "air_warmth": 50, "air_dryness": 68, "air_steadiness": 60,
+      "wind": 1.5, "rain": 0, "sun": 0.5, "sky": "#E3EAF6",
+      "gusts": { "every_min": 4, "every_max": 7, "seconds": 1.8, "strength": 2.5 } },
+    { "id": "cold_snap", "weight": 2, "air_warmth": 32, "air_dryness": 62, "air_steadiness": 66,
+      "wind": 0.5, "rain": 0, "sun": 0, "sky": "#E2EAFA" },
+    { "id": "drizzle", "weight": 2, "air_warmth": 44, "air_dryness": 58, "air_steadiness": 64,
+      "wind": 1, "rain": 1, "sun": 0, "sky": "#B9C0D4" },
+    { "id": "storm", "weight": 1.5, "air_warmth": 40, "air_dryness": 56, "air_steadiness": 60,
+      "wind": 1.5, "rain": 3, "sun": 0, "sky": "#959FB8",
+      "gusts": { "every_min": 6, "every_max": 10, "seconds": 1.6, "strength": 2 } },
+    { "id": "clear", "weight": 1.5, "air_warmth": 60, "air_dryness": 70, "air_steadiness": 70,
+      "wind": 0, "rain": 0, "sun": 1, "sky": "#FFFFFF" }
+  ],
+
+  "clock": {
+    "_help": "The sun and moon cross the sky (path in art/layout.json sky_path) as time passes on its own: start_hour at the start, hours_per_second after that. The sun is up from sunrise to sunset, the moon the rest of the time. tint = the sky's colour through the day as [hour, colour] points (it multiplies the weather's sky). A phase with its own hours (the hatching sunrise) takes over: the clock hurries forward to it at hurry_hours_per_second. fade_near_horizon = how much of the arc (0-1) they fade in and out over. rain_dims = how much each rain point (0-3) dims them behind the clouds.",
+    "start_hour": 10,
+    "hours_per_second": 0.04,
+    "sunrise": 6,
+    "sunset": 20,
+    "tint": [[0, "#8790C2"], [5, "#8790C2"], [6.5, "#FFDCC8"], [8, "#FFFFFF"], [17.5, "#FFFFFF"], [19.5, "#F4C6B6"], [21, "#8790C2"], [24, "#8790C2"]],
+    "hurry_hours_per_second": 2,
+    "next_day_after_hours": 6,
+    "fade_near_horizon": 0.07,
+    "rain_dims": 0.25
+  },
+
+  "timeline": {
+    "_help": "The progress bar along the top (art and place in layout.json timeline_*). It fills while the egg is happy (happiness at least happy_needed, 0-1) and holds still when it isn't; happy_seconds of happy time fill it. When it's full the egg celebrates and hatches. marker_bob = how much the little egg bobs while the bar fills. bubble_after = seconds the bar has to be stopped (egg not happy) before a thought bubble pops out under the little egg with a picture of what's wrong. fade_after_hatch = seconds after the baby is out before the bar fades away.",
+    "z": 20,
+    "happy_needed": 0.6,
+    "happy_seconds": 120,
+    "marker_bob": 4,
+    "bubble_after": 0.8,
+    "fade_after_hatch": 2.5
+  },
+
+  "shelter": {
+    "_help": "The shelter maths, run every tick_seconds. Each value drifts toward its target at its rate (per second, bigger = faster).",
+    "tick_seconds": 0.2,
+    "rate_warmth": 0.1,
+    "rate_dryness": 0.18,
+    "rate_steadiness": 0.7,
+
+    "warmth_per_point": 6,
+    "open_sun_heat_per_point": 6,
+    "lantern_heat_per_point": 9,
+    "wind_chill_per_point": 5,
+    "leak_chill_per_point": 4,
+
+    "wind_per_point": 16,
+    "right_wall_block_share": 0.25,
+    "bedding_steadiness_each": 3,
+    "wall_steadiness_each": 2,
+    "wedge_steadiness_each": 5,
+
+    "leak_dryness_per_point": 22,
+    "wet_bedding_dryness_each": 8,
+    "lantern_dryness_per_point": 5,
+
+    "soak_seconds": 6,
+    "dry_seconds": 30,
+    "wet_above": 0.5,
+
+    "needs_change_margin": 3,
+    "blow_needs_wind": 3.5,
+    "blow_chance": 0.7,
+    "wobble_degrees": 4,
+    "wobble_speed": 2.2
+  },
+
+  "hatch_phase": { "_help": "When the egg hatches the weather moves here and stays: a warm sunrise, calm and dry (the clock hurries to its hours).",
+    "id": "sunrise", "hours": [5.7, 7.5], "hours_over": 25, "seconds": 9999, "air_warmth": 64, "air_dryness": 68, "air_steadiness": 62, "wind": 0, "rain": 0, "sky": "#FFF0DE" },
+
+  "visuals": {
+    "_help": "Wind lines that reach the left wall stop there (except the share that gets past it); lines higher than the wall top minus wind_over_wall_margin blow over it.",
+    "rain_drops_max": 500,
+    "rain_speed": 1900,
+    "rain_slant_per_wind": 0.12,
+    "leak_drops_per_point": 4,
+    "wind_lines_per_point": 1.6,
+    "wind_line_seconds": 1.3,
+    "wind_over_wall_margin": 40,
+    "sky_change_seconds": 5,
+    "wind_db": -6,
+    "rain_ambient_db": -14
+  }
+}

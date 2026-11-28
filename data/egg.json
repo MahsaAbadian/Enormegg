@@ -1,0 +1,170 @@
+{
+  "kinds": {
+    "_help": "The creatures. Each round is one kind's egg: art = its egg art (egg_<art>.png, egg_top_<art>.png, egg_bottom_<art>.png; empty = egg.png), ideal = what it needs (replaces \"ideal\" below), baby = its starting look (data/baby.json options). picker_icon = the picture under it on the pick-your-next-egg page (what it copes with best). After a round the player picks the next egg (picker).",
+    "fluffle": { "art": "", "picker_icon": "life_heart", "ideal": { "warmth": [55, 80], "dryness": [50, 100], "steadiness": [40, 100] },
+                 "baby": { "color": "lilac" } },
+    "puddle":  { "art": "puddle", "picker_icon": "bubble_wet", "ideal": { "warmth": [45, 75], "dryness": [25, 100], "steadiness": [55, 100] },
+                 "baby": { "color": "sky" } },
+    "ember":   { "art": "ember", "picker_icon": "bubble_hot", "ideal": { "warmth": [65, 90], "dryness": [60, 100], "steadiness": [30, 100] },
+                 "baby": { "color": "peach" } }
+  },
+  "first_kind": "fluffle",
+  "picker": {
+    "_help": "After the baby maker closes, wait appear_after seconds, then the whole screen becomes the pick-your-next-egg page (fades in over slide_seconds), one big egg per kind in a nest; a ring pings round one egg after another every ping_every seconds. Tapping one starts the next round with it.",
+    "appear_after": 2.0,
+    "slide_seconds": 0.45
+  },
+  "fall_seconds": 0.9,
+  "fall_height": 1500,
+  "start": {
+    "warmth": 60,
+    "dryness": 65,
+    "steadiness": 62
+  },
+  "ideal": {
+    "warmth": [
+      55,
+      80
+    ],
+    "dryness": [
+      50,
+      100
+    ],
+    "steadiness": [
+      40,
+      100
+    ]
+  },
+  "smoothing_rate": 2.5,
+  "happy": {
+    "fade_seconds": 1.5,
+    "glow_color": "#FFC94D",
+    "glow_alpha": 0.8,
+    "glow_pulse_speed": 0.5,
+    "glow_pulse_amount": 0.15
+  },
+  "warmth": {
+    "glow_cold_color": "#9EC8FF",
+    "glow_warm_color": "#FFD27A",
+    "glow_hot_color": "#FF8F66",
+    "glow_alpha_cold": 0.12,
+    "glow_alpha_warm": 0.5,
+    "glow_width": 1.75,
+    "glow_height": 1.2,
+    "shell_cold_tint": "#BFD6FF",
+    "shell_warm_tint": "#FFF0D0",
+    "shell_hot_tint": "#FFB3A1",
+    "frost_below_ideal": 5,
+    "frost_full_below_ideal": 30,
+    "chirp_below": 30,
+    "chirp_interval_coldest": 2.0,
+    "chirp_interval_mild": 6.0,
+    "heat_lines_per_second_max": 3.5,
+    "pant_speed": 2.2,
+    "pant_amount": 0.035
+  },
+  "dryness": {
+    "drips_per_second_max": 7,
+    "drips_per_second_rained_on": 4,
+    "flinch_every_min": 1.4,
+    "flinch_every_max": 3.2,
+    "flinch_squash": 0.9,
+    "flinch_jolt_degrees": 3
+  },
+  "try_again": {
+    "_help": "Lives and game over. If happiness (0-1) stays below happy_below for unhappy_seconds (it counts back down recover_rate times as fast while the egg is happy), that's a mistake: the egg dozes off (dims to doze_tint, z_count z's float up, the sky fades to dark_sky for doze_seconds), a heart is lost and the progress bar keeps its place (setback > 0 would slide it back that much, 1 = empty, over rewind_seconds). Then the weather turns to wake_weather and the egg wakes with a stretch, its values back at start; a hint wiggles hint_soon_after seconds later. When the last of the lives is gone the egg doesn't wake: it cracks apart (game over) and the play-again button appears after play_again_after seconds.",
+    "lives": 5,
+    "happy_below": 0.2,
+    "unhappy_seconds": 30,
+    "recover_rate": 2.0,
+    "doze_seconds": 4,
+    "doze_tint": "#B8B8D0",
+    "dark_sky": "#59618F",
+    "z_count": 3,
+    "rewind_seconds": 1.4,
+    "setback": 0.0,
+    "wake_weather": "clear",
+    "hint_soon_after": 4,
+    "play_again_after": 1.5
+  },
+  "wind_push": {
+    "_help": "The wind that gets past the walls pushes the egg: it leans away from the wind (lean_degrees_per_point per wind point, up to lean_max_degrees) and sways (sway_degrees_per_point, sway_speed swings per second). follow = how quickly it leans into a gust and back (bigger = faster). wedges_hold = how much less it leans with both wedge stones in (0-1).",
+    "lean_degrees_per_point": 3,
+    "lean_max_degrees": 9,
+    "sway_degrees_per_point": 1.2,
+    "sway_speed": 1.8,
+    "follow": 3,
+    "wedges_hold": 0.6
+  },
+  "feelings": {
+    "_help": "One big clear sign for each problem. Cold: it shivers (shiver_degrees, shiver_speed per second; full at half-way cold) and snowflakes swirl round it (up to snowflakes_per_second_max). Hot: sweat drops fly off (up to sweat_per_second_max). Wet: a puddle spreads on the lawn in front of the hollow (puddle_width px, puddle_offset from the egg's base; full at 1/puddle_boost of the way to soaked, grows over puddle_grow_seconds).",
+    "shiver_degrees": 2.2,
+    "shiver_speed": 11,
+    "snowflakes_per_second_max": 5,
+    "sweat_per_second_max": 5,
+    "puddle_width": 520,
+    "puddle_offset": [0, 55],
+    "puddle_boost": 2.0,
+    "puddle_grow_seconds": 1.5
+  },
+  "steadiness": {
+    "rock_max_degrees": 13,
+    "rock_curve": 1.4,
+    "rock_speed_slow": 0.7,
+    "rock_speed_fast": 1.6
+  },
+  "sounds": {
+    "chirp_db": -4,
+    "hum_db": -8,
+    "rain_db": -10,
+    "creak_db": -6,
+    "sigh_db": -6
+  },
+  "celebrate": {
+    "seconds": 7,
+    "fade_in": 0.6,
+    "fade_out": 2.0,
+    "glow_alpha_boost": 0.5,
+    "glow_grow": 0.3,
+    "sparkles_per_second": 12,
+    "hum_boost_db": 6,
+    "hum_pitch_boost": 0.12
+  },
+  "hatch": {
+    "_help": "The ending. start_after_success seconds after the success celebration, the egg calms (values ease to the middle of their ideal ranges over calm_seconds), cracks (one crack every crack_every seconds, each with a shake), waits, then the top lifts like a lid: the baby peeks out (peek_depth), blinks, peeps and looks around (look_degrees), wiggles free (wiggle_degrees) while the top flies up and lands on its head as a little hat, stretches its wings and does a happy wiggle. Then the baby bobs, blinks, flaps and hops now and then, and hops when tapped.",
+    "start_after_success": 8,
+    "break_crack_every": 0.9,
+    "break_fall_seconds": 0.9,
+    "calm_seconds": 2,
+    "crack_every": 1.3,
+    "shake_degrees": 7,
+    "shake_seconds": 0.55,
+    "wait_before_pop": 1.1,
+    "pop_squash": 0.88,
+    "rise_seconds": 0.7,
+    "cap_fly_seconds": 1.1,
+    "peek_depth": 60,
+    "peek_lid_move": [80, -170],
+    "peek_lid_tilt": 26,
+    "look_degrees": 9,
+    "wiggle_degrees": 10,
+    "peep_pitch": 1.35,
+    "cap_rise": 260,
+    "sparkle_burst": 26,
+    "bob_speed": 0.6,
+    "bob_amount": 8,
+    "blink_every_min": 2.5,
+    "blink_every_max": 5.0,
+    "blink_seconds": 0.14,
+    "flap_speed": 6,
+    "flap_degrees": 22,
+    "flap_seconds": 0.9,
+    "hop_every_min": 6,
+    "hop_every_max": 11,
+    "hop_height": 70,
+    "hop_seconds": 0.5,
+    "crack_db": -2,
+    "pop_db": -6,
+    "tweet_db": -4
+  }
+}

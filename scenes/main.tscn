@@ -1,0 +1,202 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="Script" path="res://scripts/egg_state.gd" id="2_state"]
+[ext_resource type="Script" path="res://scripts/egg.gd" id="3_egg"]
+[ext_resource type="Script" path="res://scripts/debug_panel.gd" id="4_debug"]
+[ext_resource type="Shader" path="res://shaders/egg.gdshader" id="5_shell"]
+[ext_resource type="Script" path="res://scripts/shelter.gd" id="6_shelter"]
+[ext_resource type="Script" path="res://scripts/tray.gd" id="7_tray"]
+[ext_resource type="Script" path="res://scripts/builder.gd" id="8_builder"]
+[ext_resource type="Script" path="res://scripts/weather.gd" id="9_weather"]
+[ext_resource type="Script" path="res://scripts/climate.gd" id="10_climate"]
+[ext_resource type="Script" path="res://scripts/hints.gd" id="11_hints"]
+[ext_resource type="Script" path="res://scripts/reset_button.gd" id="12_reset"]
+[ext_resource type="Script" path="res://scripts/session_log.gd" id="13_log"]
+[ext_resource type="Script" path="res://scripts/hatching.gd" id="14_hatch"]
+[ext_resource type="Script" path="res://scripts/sky_clock.gd" id="15_clock"]
+[ext_resource type="Script" path="res://scripts/timeline.gd" id="16_timeline"]
+[ext_resource type="Script" path="res://scripts/baby_maker.gd" id="17_maker"]
+[ext_resource type="Script" path="res://scripts/try_again.gd" id="18_again"]
+[ext_resource type="Script" path="res://scripts/lives.gd" id="19_lives"]
+[ext_resource type="Script" path="res://scripts/egg_picker.gd" id="20_picker"]
+[ext_resource type="Script" path="res://scripts/needs_bar.gd" id="21_needs"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_shell"]
+shader = ExtResource("5_shell")
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_main")
+
+[node name="EggState" type="Node" parent="."]
+script = ExtResource("2_state")
+
+[node name="Shelter" type="Node" parent="."]
+script = ExtResource("6_shelter")
+
+[node name="World" type="Node2D" parent="."]
+
+[node name="Background" type="Sprite2D" parent="World"]
+
+[node name="SkyClock" type="Node2D" parent="World" node_paths=PackedStringArray("weather")]
+script = ExtResource("15_clock")
+weather = NodePath("../../Weather")
+
+[node name="Rain" type="GPUParticles2D" parent="World"]
+
+[node name="Hollow" type="Sprite2D" parent="World"]
+
+[node name="EggRoot" type="Node2D" parent="World" node_paths=PackedStringArray("state", "effects_layer", "chirp_player", "hum_player", "rain_player", "creak_player", "sigh_player", "climate")]
+script = ExtResource("3_egg")
+climate = NodePath("../../Climate")
+state = NodePath("../../EggState")
+effects_layer = NodePath("../Effects")
+chirp_player = NodePath("../../Audio/Chirp")
+hum_player = NodePath("../../Audio/Hum")
+rain_player = NodePath("../../Audio/Rain")
+creak_player = NodePath("../../Audio/Creak")
+sigh_player = NodePath("../../Audio/Sigh")
+
+[node name="Body" type="Node2D" parent="World/EggRoot"]
+
+[node name="Glow" type="Sprite2D" parent="World/EggRoot/Body"]
+
+[node name="EggSprite" type="Sprite2D" parent="World/EggRoot/Body"]
+material = SubResource("ShaderMaterial_shell")
+
+[node name="Effects" type="Node2D" parent="World"]
+
+[node name="HollowFront" type="Sprite2D" parent="World"]
+
+[node name="Tray" type="Node2D" parent="World" node_paths=PackedStringArray("weather", "shelter")]
+script = ExtResource("7_tray")
+weather = NodePath("../../Weather")
+shelter = NodePath("../../Shelter")
+
+[node name="Builder" type="Node2D" parent="World" node_paths=PackedStringArray("shelter", "tray", "weather")]
+script = ExtResource("8_builder")
+shelter = NodePath("../../Shelter")
+tray = NodePath("../Tray")
+weather = NodePath("../../Weather")
+
+[node name="ResetButton" type="Node2D" parent="World"]
+script = ExtResource("12_reset")
+
+[node name="Timeline" type="Node2D" parent="World" node_paths=PackedStringArray("weather", "hatching", "egg")]
+script = ExtResource("16_timeline")
+egg = NodePath("../EggRoot")
+weather = NodePath("../../Weather")
+hatching = NodePath("../../Hatching")
+
+[node name="Lives" type="Node2D" parent="World" node_paths=PackedStringArray("try_again", "hatching")]
+script = ExtResource("19_lives")
+try_again = NodePath("../../TryAgain")
+hatching = NodePath("../../Hatching")
+
+[node name="NeedsBar" type="Node2D" parent="World" node_paths=PackedStringArray("egg", "hatching")]
+script = ExtResource("21_needs")
+egg = NodePath("../EggRoot")
+hatching = NodePath("../../Hatching")
+
+[node name="BabyMaker" type="Node2D" parent="World" node_paths=PackedStringArray("hatching", "tray", "builder", "session_log")]
+script = ExtResource("17_maker")
+hatching = NodePath("../../Hatching")
+tray = NodePath("../Tray")
+builder = NodePath("../Builder")
+session_log = NodePath("../../SessionLog")
+
+[node name="EggPicker" type="Node2D" parent="World" node_paths=PackedStringArray("maker", "session_log")]
+script = ExtResource("20_picker")
+maker = NodePath("../BabyMaker")
+session_log = NodePath("../../SessionLog")
+
+[node name="Sky" type="CanvasModulate" parent="."]
+
+[node name="Weather" type="Node" parent="." node_paths=PackedStringArray("egg", "sky", "rain_particles", "effects_layer", "wind_player", "rain_player", "climate", "sky_clock")]
+script = ExtResource("9_weather")
+sky_clock = NodePath("../World/SkyClock")
+climate = NodePath("../Climate")
+egg = NodePath("../World/EggRoot")
+sky = NodePath("../Sky")
+rain_particles = NodePath("../World/Rain")
+effects_layer = NodePath("../World/Effects")
+wind_player = NodePath("../Audio/Wind")
+rain_player = NodePath("../Audio/RainAmbient")
+
+[node name="Climate" type="Node" parent="." node_paths=PackedStringArray("weather", "shelter", "state", "builder", "egg", "effects_layer")]
+script = ExtResource("10_climate")
+weather = NodePath("../Weather")
+shelter = NodePath("../Shelter")
+state = NodePath("../EggState")
+builder = NodePath("../World/Builder")
+egg = NodePath("../World/EggRoot")
+effects_layer = NodePath("../World/Effects")
+
+[node name="Hints" type="Node" parent="." node_paths=PackedStringArray("climate", "shelter", "tray", "weather", "builder")]
+script = ExtResource("11_hints")
+climate = NodePath("../Climate")
+shelter = NodePath("../Shelter")
+tray = NodePath("../World/Tray")
+weather = NodePath("../Weather")
+builder = NodePath("../World/Builder")
+
+[node name="TryAgain" type="Node" parent="." node_paths=PackedStringArray("egg", "state", "weather", "climate", "hints", "hatching", "timeline", "sky_clock")]
+script = ExtResource("18_again")
+egg = NodePath("../World/EggRoot")
+state = NodePath("../EggState")
+weather = NodePath("../Weather")
+climate = NodePath("../Climate")
+hints = NodePath("../Hints")
+hatching = NodePath("../Hatching")
+timeline = NodePath("../World/Timeline")
+sky_clock = NodePath("../World/SkyClock")
+
+[node name="Hatching" type="Node" parent="." node_paths=PackedStringArray("egg", "state", "weather", "climate", "hints")]
+script = ExtResource("14_hatch")
+egg = NodePath("../World/EggRoot")
+state = NodePath("../EggState")
+weather = NodePath("../Weather")
+climate = NodePath("../Climate")
+hints = NodePath("../Hints")
+
+[node name="SessionLog" type="Node" parent="." node_paths=PackedStringArray("state", "egg", "weather", "climate", "builder", "hints", "reset_button", "hatching", "try_again")]
+script = ExtResource("13_log")
+try_again = NodePath("../TryAgain")
+state = NodePath("../EggState")
+egg = NodePath("../World/EggRoot")
+weather = NodePath("../Weather")
+climate = NodePath("../Climate")
+builder = NodePath("../World/Builder")
+hints = NodePath("../Hints")
+reset_button = NodePath("../World/ResetButton")
+hatching = NodePath("../Hatching")
+
+[node name="Audio" type="Node" parent="."]
+
+[node name="Chirp" type="AudioStreamPlayer" parent="Audio"]
+
+[node name="Hum" type="AudioStreamPlayer" parent="Audio"]
+
+[node name="Rain" type="AudioStreamPlayer" parent="Audio"]
+
+[node name="Wind" type="AudioStreamPlayer" parent="Audio"]
+
+[node name="RainAmbient" type="AudioStreamPlayer" parent="Audio"]
+
+[node name="Creak" type="AudioStreamPlayer" parent="Audio"]
+
+[node name="Sigh" type="AudioStreamPlayer" parent="Audio"]
+
+[node name="DebugLayer" type="CanvasLayer" parent="." node_paths=PackedStringArray("state", "egg", "shelter", "weather", "climate", "hints", "session_log", "hatching", "sky_clock", "try_again", "timeline")]
+script = ExtResource("4_debug")
+timeline = NodePath("../World/Timeline")
+try_again = NodePath("../TryAgain")
+sky_clock = NodePath("../World/SkyClock")
+state = NodePath("../EggState")
+egg = NodePath("../World/EggRoot")
+shelter = NodePath("../Shelter")
+weather = NodePath("../Weather")
+climate = NodePath("../Climate")
+hints = NodePath("../Hints")
+session_log = NodePath("../SessionLog")
+hatching = NodePath("../Hatching")

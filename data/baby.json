@@ -1,0 +1,32 @@
+{
+  "_help": "The baby that hatches and the maker that lets the player choose its look. Each category is one tab in the maker (tab picture art/<set>/maker_tab_<category>.png); its options show as little copies of the baby wearing them. Art for the options: baby_pattern_<id>.png, baby_eyes_<id>.png, baby_hat_<id>.png (\"none\" = nothing; hat \"shell\" = the top of the eggshell). Colours tint the white body and wings; patterns are tinted pattern_darken darker than the body, wings wing_darken darker.",
+  "colors": {
+    "lilac": "#B9A3E3",
+    "mint": "#A8DEC8",
+    "peach": "#FAC0A0",
+    "sky": "#A4D2F0",
+    "butter": "#F7DC8A",
+    "pink": "#F5B2CF"
+  },
+  "categories": ["color", "pattern", "eyes", "hat"],
+  "options": {
+    "color": ["lilac", "mint", "peach", "sky", "butter", "pink"],
+    "pattern": ["none", "spots", "stripes", "heart", "hearts"],
+    "eyes": ["shiny", "sparkle", "lashes", "dot"],
+    "hat": ["shell", "flower", "bow", "party", "none"]
+  },
+  "default": { "color": "lilac", "pattern": "none", "eyes": "shiny", "hat": "shell" },
+  "_default_help": "default = the starting look; each egg kind (egg.json kinds) can change parts of it.",
+  "pattern_darken": 0.18,
+  "wing_darken": 0.12,
+  "hat_height": 110,
+
+  "maker": {
+    "_help": "The maker slides up appear_after_hatch seconds after the baby is out (where it sits: layout.json maker_*). When it opens the baby climbs up onto the shell's rim (baby_lift base px higher, baby_size times bigger) and stays there. Tapping an option puts it on the baby with a little hop; the done button closes the maker with a happy hop and sparkles.",
+    "appear_after_hatch": 2.5,
+    "slide_seconds": 0.45,
+    "done_sparkles": 20,
+    "baby_lift": 60,
+    "baby_size": 1.15
+  }
+}

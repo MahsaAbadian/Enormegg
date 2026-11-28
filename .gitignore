@@ -1,0 +1,5 @@
+# Godot 4 editor cache and imports (rebuilt on open)
+.godot/
+*.tmp
+# macOS
+.DS_Store
